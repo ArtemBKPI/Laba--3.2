@@ -37,7 +37,8 @@ x3 +-= 3.78
 Похибка: 0.0001\
 Кількість інтерації(шаг повторення циклу): 6
 
-<img width="653" height="579" alt="image" src="https://github.com/user-attachments/assets/ef5a0fe9-385a-4175-8f2a-f6b26f8e8d0d" />
+<img width="647" height="581" alt="image" src="https://github.com/user-attachments/assets/518fdfff-36ad-4671-b105-7a2ddf7d6a91" />
+
 
 **Спосіб№2:**
 
@@ -46,4 +47,5 @@ x3 +-= 3.78
 Похибка: 0.0001\
 Кількість інтерації(шаг повторення циклу): 6
 
-<img width="651" height="507" alt="image" src="https://github.com/user-attachments/assets/7aaf3537-ccb5-4371-9f0f-171be4fed5d9" />
+<img width="653" height="493" alt="image" src="https://github.com/user-attachments/assets/5a108021-db14-41c7-921f-03a21c8facd9" />
+
