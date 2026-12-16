@@ -3,28 +3,28 @@
 #include <math.h>
 #include <time.h>
 
-// Вихідна функція (Варіант 1)
+// Р’РёС…С–РґРЅР° С„СѓРЅРєС†С–СЏ (Р’Р°СЂС–Р°РЅС‚ 1)
 double f(double x) {
     return pow(x, 4) - 5.0 * pow(x, 3) - 0.25 * pow(x, 2) + 2.0;
 }
 
-// Перша похідна (потрібна для перевірки єдиності кореня)
+// РџРµСЂС€Р° РїРѕС…С–РґРЅР° (РїРѕС‚СЂС–Р±РЅР° РґР»СЏ РїРµСЂРµРІС–СЂРєРё С”РґРёРЅРѕСЃС‚С– РєРѕСЂРµРЅСЏ)
 double df(double x) {
     return 4.0 * pow(x, 3) - 15.0 * pow(x, 2) - 0.5 * x;
 }
 
-// Перевірка інтервалу [a, b] на наявність єдиного кореня
+// РџРµСЂРµРІС–СЂРєР° С–РЅС‚РµСЂРІР°Р»Сѓ [a, b] РЅР° РЅР°СЏРІРЅС–СЃС‚СЊ С”РґРёРЅРѕРіРѕ РєРѕСЂРµРЅСЏ
 int check_interval(double a, double b) {
     if (a >= b) {
         printf("Pomylka: liva mezha maye buty menshoyu za pravu!\n");
         return 0;
     }
-    // Якщо знаки на кінцях однакові, кореня немає (або їх парна кількість)
+    // РЇРєС‰Рѕ Р·РЅР°РєРё РЅР° РєС–РЅС†СЏС… РѕРґРЅР°РєРѕРІС–, РєРѕСЂРµРЅСЏ РЅРµРјР°С” (Р°Р±Рѕ С—С… РїР°СЂРЅР° РєС–Р»СЊРєС–СЃС‚СЊ)
     if (f(a) * f(b) >= 0) {
         printf("Pomylka: na promizhku [%.4lf, %.4lf] nemaye korenya abo yikh parna kilkist (f(a)*f(b) >= 0).\n", a, b);
         return 0;
     }
-    // Перевіряємо, чи не змінює похідна знак (умова монотонності)
+    // РџРµСЂРµРІС–СЂСЏС”РјРѕ, С‡Рё РЅРµ Р·РјС–РЅСЋС” РїРѕС…С–РґРЅР° Р·РЅР°Рє (СѓРјРѕРІР° РјРѕРЅРѕС‚РѕРЅРЅРѕСЃС‚С–)
     int steps = 1000;
     double h = (b - a) / steps;
     double sign = df(a);
@@ -38,25 +38,25 @@ int check_interval(double a, double b) {
     return 1;
 }
 
-// Метод половинного ділення (бісекції)
+// РњРµС‚РѕРґ РїРѕР»РѕРІРёРЅРЅРѕРіРѕ РґС–Р»РµРЅРЅСЏ 
 void bisection_method(double a, double b, double eps, int max_iter, int debug) {
-    clock_t start = clock(); // Засікаємо час старту
+    clock_t start = clock();
     double c = a;
     int iter = 0;
     int limit = max_iter;
     int ignore_limit = 0;
 
-    // Ділимо відрізок навпіл, поки його половина більша за похибку eps
+    // Р”С–Р»РёРјРѕ РІС–РґСЂС–Р·РѕРє РЅР°РІРїС–Р», РїРѕРєРё Р№РѕРіРѕ РїРѕР»РѕРІРёРЅР° Р±С–Р»СЊС€Р° Р·Р° РїРѕС…РёР±РєСѓ eps
     while ((b - a) / 2.0 > eps) {
         iter++;
-        c = (a + b) / 2.0; // Середина відрізка
+        c = (a + b) / 2.0; 
 
-        // Виведення проміжних значень у режимі налагодження
+       // Р’РёРІРµРґРµРЅРЅСЏ РїСЂРѕРјС–Р¶РЅРёС… Р·РЅР°С‡РµРЅСЊ Сѓ СЂРµР¶РёРјС– РЅР°Р»Р°РіРѕРґР¶РµРЅРЅСЏ
         if (debug) {
             printf("Iter %3d | a = %.6lf | b = %.6lf | x = %.6lf | f(x) = %.6e\n", iter, a, b, c, f(c));
         }
 
-        // Обираємо ту половину відрізка, на кінцях якої функція має різні знаки
+       
         if (fabs(f(c)) < 1e-15) {
             break;
         } else if (f(a) * f(c) < 0) {
@@ -65,7 +65,7 @@ void bisection_method(double a, double b, double eps, int max_iter, int debug) {
             a = c;
         }
 
-        // Обробка перевищення ліміту ітерацій
+        // РћР±СЂРѕР±РєР° РїРµСЂРµРІРёС‰РµРЅРЅСЏ Р»С–РјС–С‚Сѓ С–С‚РµСЂР°С†С–Р№
         if (!ignore_limit && iter >= limit) {
             int choice;
             printf("\nDosyahnuto limitu iteratsiy (%d). Potochne x = %.8lf, f(x) = %.8e\n", limit, c, f(c));
@@ -77,11 +77,11 @@ void bisection_method(double a, double b, double eps, int max_iter, int debug) {
             scanf("%d", &choice);
 
             if (choice == 1) {
-                limit += max_iter; // Збільшуємо ліміт
+                limit += max_iter; 
             } else if (choice == 2) {
-                ignore_limit = 1;  // Вимикаємо обмеження
+                ignore_limit = 1;  
             } else {
-                // Достроковий вихід із виведенням проміжного результату
+                // Р”РѕСЃС‚СЂРѕРєРѕРІРёР№ РІРёС…С–Рґ С–Р· РІРёРІРµРґРµРЅРЅСЏРј РїСЂРѕРјС–Р¶РЅРѕРіРѕ СЂРµР·СѓР»СЊС‚Р°С‚Сѓ
                 clock_t end = clock();
                 double time_spent = (double)(end - start) / CLOCKS_PER_SEC;
                 printf("\n[Zupyneno korystuvachem]\nPromizhnyy korin: %.8lf\nf(x) = %.8e\nIteratsiy: %d\nChas: %.6lf sek\n", c, f(c), iter, time_spent);
@@ -90,7 +90,7 @@ void bisection_method(double a, double b, double eps, int max_iter, int debug) {
         }
     }
 
-    c = (a + b) / 2.0; // Підсумкове наближення кореня
+    c = (a + b) / 2.0; 
     clock_t end = clock();
     double time_spent = (double)(end - start) / CLOCKS_PER_SEC;
 
@@ -101,7 +101,7 @@ void bisection_method(double a, double b, double eps, int max_iter, int debug) {
     printf("Vytrachenyy chas: %.6lf sek\n", time_spent);
 }
 
-// Метод хорд
+// РњРµС‚РѕРґ С…РѕСЂРґ
 void chord_method(double a, double b, double eps, int max_iter, int debug) {
     clock_t start = clock();
     double x_prev = a;
@@ -110,18 +110,18 @@ void chord_method(double a, double b, double eps, int max_iter, int debug) {
     int limit = max_iter;
     int ignore_limit = 0;
 
-    // Уточнюємо корінь, поки різниця між сусідніми наближеннями більша за eps
+    // РЈС‚РѕС‡РЅСЋС”РјРѕ РєРѕСЂС–РЅСЊ, РїРѕРєРё СЂС–Р·РЅРёС†СЏ РјС–Р¶ СЃСѓСЃС–РґРЅС–РјРё РЅР°Р±Р»РёР¶РµРЅРЅСЏРјРё Р±С–Р»СЊС€Р° Р·Р° eps
     while (fabs(x_curr - x_prev) > eps) {
         iter++;
         x_prev = x_curr;
-        // Формула перетину хорди з віссю OX
+       
         x_curr = a - f(a) * (b - a) / (f(b) - f(a));
 
         if (debug) {
             printf("Iter %3d | a = %.6lf | b = %.6lf | x = %.6lf | f(x) = %.6e\n", iter, a, b, x_curr, f(x_curr));
         }
 
-        // Зсуваємо ту межу інтервалу, де знак функції збігається з f(x_curr)
+       
         if (fabs(f(x_curr)) < 1e-15) {
             break;
         } else if (f(a) * f(x_curr) < 0) {
@@ -130,7 +130,7 @@ void chord_method(double a, double b, double eps, int max_iter, int debug) {
             a = x_curr;
         }
 
-        // Обробка перевищення ліміту ітерацій
+        // РћР±СЂРѕР±РєР° РїРµСЂРµРІРёС‰РµРЅРЅСЏ Р»С–РјС–С‚Сѓ С–С‚РµСЂР°С†С–Р№
         if (!ignore_limit && iter >= limit) {
             int choice;
             printf("\nDosyahnuto limitu iteratsiy (%d). Potochne x = %.8lf, f(x) = %.8e\n", limit, x_curr, f(x_curr));
@@ -168,7 +168,7 @@ int main() {
     int method, debug, max_iter;
     double a, b, eps;
 
-    // Головний цикл текстового меню
+    // Р“РѕР»РѕРІРЅРёР№ С†РёРєР» С‚РµРєСЃС‚РѕРІРѕРіРѕ РјРµРЅСЋ
     while (1) {
         printf("\n================ MENU ================\n");
         printf("1 - Metod polovynnoho dilennya\n");
@@ -184,7 +184,7 @@ int main() {
             continue;
         }
 
-        // Введення меж та перевірка інтервалу
+        // Р’РІРµРґРµРЅРЅСЏ РјРµР¶ С‚Р° РїРµСЂРµРІС–СЂРєР° С–РЅС‚РµСЂРІР°Р»Сѓ
         printf("Vvedit livu mezhu promizhku (a): ");
         scanf("%lf", &a);
         printf("Vvedit pravu mezhu promizhku (b): ");
@@ -194,7 +194,7 @@ int main() {
             continue;
         }
 
-        // Введення параметрів точності, ліміту ітерацій та режиму налагодження
+        
         printf("Vvedit pokhybku obchyslennya (napryklad, 0.0001): ");
         scanf("%lf", &eps);
         printf("Vvedit maksymalnu kilkist iteratsiy: ");
@@ -202,7 +202,7 @@ int main() {
         printf("Uvimknuty rezhym nalahodzhennya? (1 - tak, 0 - ni): ");
         scanf("%d", &debug);
 
-        // Запуск обраного методу
+        // Р—Р°РїСѓСЃРє РѕР±СЂР°РЅРѕРіРѕ РјРµС‚РѕРґСѓ
         if (method == 1) {
             bisection_method(a, b, eps, max_iter, debug);
         } else {
